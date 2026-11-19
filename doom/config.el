@@ -117,6 +117,9 @@
 (with-eval-after-load 'python
   (set-formatter! 'ruff :modes '(python-mode python-ts-mode)))
 
+;; Rust fill-column
+(add-hook 'rust-mode-hook (lambda () (setq-local fill-column 100)))
+
 ;; Dictionaries / Spell Checking
 (setq ispell-dictionary "en"
       ispell-personal-dictionary (expand-file-name "dict/en.pws" doom-user-dir))
