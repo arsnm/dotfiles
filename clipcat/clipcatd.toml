@@ -1,0 +1,34 @@
+daemonize = false
+max_history = 50
+clear_history_on_start = false
+history_file_path = "/home/arsnm/.cache/clipcat/clipcatd-history"
+
+
+[watcher]
+enable_clipboard = true
+enable_primary = false
+enable_secondary = false
+sensitive_mime_types = ["x-kde-passwordManagerHint"]
+filter_text_min_length = 2
+filter_text_max_length = 20000000
+capture_image = true
+filter_image_max_size = 33177600                     # 3840 * 2160 * 4
+
+[grpc]
+enable_http = false
+enable_local_socket = true
+
+[dbus]
+enable = false
+
+[metrics]
+enable = false
+
+[desktop_notification]
+enable = false
+
+[log]
+emit_journald = true
+emit_stdout = false
+emit_stderr = false
+level = "INFO"
