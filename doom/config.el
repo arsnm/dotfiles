@@ -111,22 +111,37 @@
 
 (setenv "SSH_AUTH_SOCK" (expand-file-name "~/.ssh/agent.sock"))
 
-(load! "lsp")
+(load! "config/lsp")
 
 ;; Python formatter (ruff)
 (with-eval-after-load 'python
   (set-formatter! 'ruff :modes '(python-mode python-ts-mode)))
 
-;; Rust fill-column
+;; Rust
 (add-hook 'rust-mode-hook (lambda () (setq-local fill-column 100)))
+(setq-hook! '(rust-mode-hook rust-ts-mode-hook)
+  +format-with-lsp t)
 
 ;; Dictionaries / Spell Checking
 (setq ispell-dictionary "en"
       ispell-personal-dictionary (expand-file-name "dict/en.pws" doom-user-dir))
+(after! spell-fu
+  (setq spell-fu-word-regexp
+        (rx (or (: (one-or-more (in "a-zA-ZàâäéèêëîïôöùûüÿçœæÀÂÄÉÈÊËÎÏÔÖÙÛÜŸÇŒÆ"))
+                   (zero-or-more (in "'’")
+                                 (one-or-more (in "a-zA-ZàâäéèêëîïôöùûüÿçœæÀÂÄÉÈÊËÎÏÔÖÙÛÜŸÇŒÆ"))))
+                (: (one-or-more (in "a-zA-ZàâäéèêëîïôöùûüÿçœæÀÂÄÉÈÊËÎÏÔÖÙÛÜŸÇŒÆ"))))))
+  (add-hook! 'spell-fu-mode-hook :append
+    (defun +spell-add-french-h ()
+      (spell-fu-dictionary-add (spell-fu-get-ispell-dictionary "fr"))
+      (spell-fu-dictionary-add
+       (spell-fu-get-personal-dictionary
+        "fr-personal" (expand-file-name "dict/fr.pws" doom-user-dir))))))
 
-(add-hook! 'spell-fu-mode-hook
-  (defun +spell-add-french-h ()
-    (spell-fu-dictionary-add (spell-fu-get-ispell-dictionary "fr"))
-    (spell-fu-dictionary-add
-     (spell-fu-get-personal-dictionary
-      "fr-personal" (expand-file-name "dict/fr.pws" doom-user-dir)))))
+;; Org setup (work/personal).
+(load! "config/org")
+
+;; WSL
+(when (getenv "WSL_DISTRO_NAME")
+  (remove-hook 'tty-setup-hook #'global-kkp-mode)
+  (setq xterm-extra-capabilities nil))
