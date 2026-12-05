@@ -1,0 +1,10 @@
+[Unit]
+Description=Apply OpenRGB lighting profile
+After=systemd-modules-load.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/openrgb --noautoconnect --config /etc/openrgb --profile cold
+
+[Install]
+WantedBy=multi-user.target
