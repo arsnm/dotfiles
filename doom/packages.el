@@ -55,3 +55,4 @@
 (package! gruber-darker-theme)
 (package! rainbow-mode)
 (package! drag-stuff)
+(package! ob-mermaid)

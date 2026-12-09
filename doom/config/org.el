@@ -16,9 +16,9 @@
           org-directory dir
           org-default-notes-file (expand-file-name "inbox.org" dir)
           org-agenda-files (list dir)
-          org-refile-targets `((, (expand-file-name "notes.org" dir) :maxlevel . 2)))))
+          org-id-locations-file (expand-file-name ".orgids" dir)
+          org-refile-targets `((,(expand-file-name "notes.org" dir) :maxlevel . 2)))))
 
-;; Set initial paths before org loads
 (my/org-apply-profile my/org-current-profile)
 
 (defun my/org-switch-profile ()
@@ -39,17 +39,14 @@
 (map! :leader
       :desc "Switch Org profile" "o P" #'my/org-switch-profile)
 
-(after! org
-  (setq org-refile-use-outline-path 'file
-        org-outline-path-complete-in-steps nil
-        org-log-done 'time
-        org-capture-templates
-        '(("t" "Todo" entry (file org-default-notes-file)
-           "* TODO %?\n%U\n")
-          ("n" "Note" entry (file org-default-notes-file)
-           "* %?\n%U\n"))))
-
 (global-auto-revert-mode 1)
 (when my/is-wsl
   (setq auto-revert-use-notify nil
         auto-revert-interval 5))
+
+(after! ob-mermaid
+  (setq ob-mermaid-cli-path "mmdc"))
+
+(after! org
+  (add-to-list 'org-babel-load-languages '(mermaid . t))
+  (require 'ob-mermaid nil t))

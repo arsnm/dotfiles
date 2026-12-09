@@ -95,7 +95,11 @@
 
 
 (after! whitespace
-  (setq whitespace-style (delq 'newline (delq 'newline-mark whitespace-style))))
+  (setq whitespace-style
+        (delq 'lines
+              (delq 'lines-tail
+                    (delq 'newline
+                          (delq 'newline-mark whitespace-style))))))
 
 (global-whitespace-mode 1)
 
@@ -112,6 +116,10 @@
 (setenv "SSH_AUTH_SOCK" (expand-file-name "~/.ssh/agent.sock"))
 
 (load! "config/lsp")
+
+;; Fill-column indicator
+(add-hook! '(prog-mode-hook text-mode-hook conf-mode-hook)
+           #'display-fill-column-indicator-mode)
 
 ;; Python formatter (ruff)
 (with-eval-after-load 'python
